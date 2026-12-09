@@ -1,384 +1,672 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAPOLI | Official Store</title>
-    <style>
-        body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background-color: #000000;
-            color: #ffffff;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYREN | dream to reality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Heebo:wght@300;400;600;800&family=Montserrat:wght@200;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-hover: #18181f;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #9a9aa3;
+      --accent: #ffffff;
+      --whatsapp: #25D366;
+    }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 50px;
-            background-color: #000;
-            border-bottom: 1px solid #222;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        nav .logo { font-size: 24px; font-weight: bold; letter-spacing: 3px; }
-        nav .links { display: flex; gap: 20px; font-size: 12px; text-transform: uppercase; }
-        nav .links a { color: white; text-decoration: none; opacity: 0.7; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
 
-        .hero {
-            height: 40vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(to bottom, #000, #111);
-        }
+    /* Header / Brand Entry */
+    header {
+      text-align: center;
+      padding: 36px 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.06) 0%, transparent 70%);
+      position: relative;
+    }
 
-        .hero h1 { font-size: 60px; margin: 0; letter-spacing: 10px; }
+    .top-contact-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
 
-        .shop-title { text-align: center; padding: 40px 0; font-size: 24px; letter-spacing: 5px; border-top: 1px solid #222; }
+    .top-contact-bar:hover {
+      border-color: rgba(255,255,255,0.25);
+      color: var(--text);
+    }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            padding: 20px;
-        }
+    .top-contact-bar strong {
+      color: var(--text);
+      direction: ltr;
+      display: inline-block;
+    }
 
-        .product-card {
-            background-color: #050505;
-            cursor: pointer;
-            border: 1px solid #1a1a1a;
-            border-radius: 6px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      margin-right: -0.28em; /* Optical center for letter-spacing */
+      background: linear-gradient(180deg, #ffffff 0%, #a6a6b0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+    }
 
-        .product-card:hover { border: 1px solid #444; }
+    .brand-slogan {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      letter-spacing: 0.35em;
+      text-transform: lowercase;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-right: -0.35em;
+    }
 
-        /* הגדרות לתמונות לאורך ללא חיתוך */
-        .product-card img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 3 / 4;
-            object-fit: contain;
-            display: block;
-            background-color: #0a0a0a;
-            padding: 10px;
-            box-sizing: border-box;
-        }
+    /* Main Container */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
 
-        .product-info {
-            padding: 15px;
-            text-align: center;
-            background-color: #000;
-        }
+    /* Products Grid - Immediately Visible */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
 
-        .product-info h3 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
-        .price { font-weight: bold; margin-top: 10px; color: #fff; font-size: 18px; }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
 
-        /* דף מוצר */
-        #detail-page {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 1000;
-            padding: 40px 20px;
-            box-sizing: border-box;
-            overflow-y: auto;
-        }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
 
-        .detail-content {
-            max-width: 500px;
-            margin: 0 auto;
-            text-align: center;
-        }
+    /* Image Flip / Swap Stage */
+    .image-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #141418;
+      overflow: hidden;
+      cursor: pointer;
+    }
 
-        .detail-content img { 
-            width: 100%; 
-            height: auto;
-            max-height: 550px;
-            object-fit: contain;
-            border-radius: 5px; 
-            margin-bottom: 20px; 
-            background-color: #0a0a0a;
-            padding: 10px;
-            box-sizing: border-box;
-        }
+    .image-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
 
-        .detail-content h2 { font-size: 28px; margin-bottom: 10px; }
-        .detail-price { font-size: 24px; color: #fff; margin-bottom: 20px; font-weight: bold; }
-        .detail-description { color: #ccc; line-height: 1.8; margin-bottom: 30px; font-size: 16px; }
+    .image-stage img.front-img {
+      opacity: 1;
+      z-index: 2;
+    }
 
-        .whatsapp-btn {
-            display: block;
-            background: white;
-            color: black;
-            padding: 18px;
-            text-decoration: none;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 2px;
-            margin-bottom: 15px;
-        }
+    .image-stage img.back-img {
+      opacity: 0;
+      z-index: 1;
+    }
 
-        /* אזור עזרה ותמיכה */
-        .help-section {
-            margin-top: 50px;
-            padding: 30px;
-            background-color: #111;
-            border: 1px solid #222;
-            text-align: center;
-            border-radius: 4px;
-        }
+    .image-stage.show-back img.front-img {
+      opacity: 0;
+    }
 
-        .help-section h3 {
-            margin-top: 0;
-            font-size: 18px;
-            letter-spacing: 2px;
-        }
+    .image-stage.show-back img.back-img {
+      opacity: 1;
+      z-index: 2;
+    }
 
-        .help-section p {
-            color: #aaa;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
+    /* View Badge & Toggle Controls */
+    .view-indicator {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      background: rgba(8, 8, 10, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
 
-        .help-btn {
-            display: inline-block;
-            border: 1px solid #fff;
-            color: #fff;
-            padding: 12px 25px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
+    .toggle-pills {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      background: rgba(8, 8, 10, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
 
-        .help-btn:hover {
-            background-color: #fff;
-            color: #000;
-        }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        .close-btn { color: white; background: none; border: none; font-size: 40px; cursor: pointer; position: absolute; top: 10px; right: 20px; }
+    .toggle-btn.active {
+      background: #ffffff;
+      color: #08080a;
+    }
 
-        footer { padding: 40px; text-align: center; border-top: 1px solid #222; color: #444; font-size: 11px; margin-top: 50px; }
-    </style>
+    /* Fallback if external host blocks hotlinking */
+    .fallback-box {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(145deg, #16161c, #0d0d10);
+      z-index: 4;
+    }
+
+    .fallback-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .fallback-box a {
+      color: #08080a;
+      background: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Card Info & Actions */
+    .card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-grow: 1;
+    }
+
+    .title-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .product-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: -8px;
+    }
+
+    /* Size Selector */
+    .size-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .size-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .sizes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .size-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .size-btn:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .size-btn.selected {
+      background: #ffffff;
+      color: #08080a;
+      border-color: #ffffff;
+    }
+
+    /* Order Button */
+    .order-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: #08080a;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .order-btn:hover {
+      background: #e4e4e9;
+      transform: scale(1.01);
+    }
+
+    /* Help Section */
+    .help-banner {
+      margin-top: 56px;
+      background: linear-gradient(135deg, #131318 0%, #0d0d11 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .help-banner h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .help-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .help-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .help-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .help-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .help-call {
+      background: #ffffff;
+      color: #08080a;
+    }
+
+    .help-wa {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #4ade80;
+    }
+
+    /* Floating Help Button */
+    .floating-help {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 50;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .floating-help:hover {
+      transform: translateY(-2px);
+      border-color: #ffffff;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      box-shadow: 0 0 8px var(--whatsapp);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
 
-<nav>
-    <div class="logo">NAPOLI</div>
-    <div class="links">
-        <a href="#" onclick="showHome()">HOME</a>
-        <a href="#collection">SHOP</a>
-        <a href="#winter-collection">WINTER COLLECTION</a>
-    </div>
-</nav>
+  <!-- Header: SYREN & dream to reality -->
+  <header>
+    <a href="tel:0508353336" class="top-contact-bar">
+      <span>צריכים עזרה? דברו איתי:</span>
+      <strong>050-8353336</strong>
+    </a>
+    <h1 class="brand-title">SYREN</h1>
+    <p class="brand-slogan">dream to reality</p>
+  </header>
 
-<div id="home-view">
-    <div class="hero">
-        <h1>NAPOLI</h1>
-    </div>
+  <!-- Main Storefront (All Items Visible Immediately) -->
+  <main>
+    <div class="products-grid" id="productsGrid"></div>
 
-    <!-- קולקציה כללית -->
-    <div id="collection" class="shop-title">COLLECTION</div>
+    <!-- Help Box -->
+    <section class="help-banner">
+      <h2>צריכים עזרה במידה או בהזמנה?</h2>
+      <p>זמין לכל שאלה, התייעצות או הזמנה ישירה בטלפון ובוואטסאפ: <strong dir="ltr">050-8353336</strong></p>
+      <div class="help-actions">
+        <a href="tel:0508353336" class="help-link help-call">חיוג ישיר: 050-8353336</a>
+        <a href="https://wa.me/972508353336?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A4%D7%A8%D7%99%D7%98%D7%99%D7%9D%20%D7%A9%D7%9C%20SYREN" target="_blank" rel="noopener" class="help-link help-wa">שליחת הודעה בוואטסאפ</a>
+      </div>
+    </section>
+  </main>
 
-    <div class="container">
-        <!-- חולצה 1 -->
-        <div class="product-card" onclick="openProduct('shirt')">
-            <img src="https://i.ibb.co/3DsF0G9/8a767e44-7d44-4a55-9626-8de6dad96984.jpg" alt="NAPOLI TEE">
-            <div class="product-info">
-                <h3>NAPOLI TEE</h3>
-                <div class="price">₪70</div>
-            </div>
+  <!-- Floating Quick Help -->
+  <a href="tel:0508353336" class="floating-help">
+    <span class="dot-live"></span>
+    <span>עזרה: <span dir="ltr">050-8353336</span></span>
+  </a>
+
+  <footer>
+    SYREN — dream to reality | שירות ועזרה: 050-8353336
+  </footer>
+
+  <script>
+    const PHONE_DISPLAY = "050-8353336";
+    const PHONE_WA = "972508353336";
+
+    const products = [
+      {
+        id: "shirt",
+        name: "חולצת SYREN",
+        price: 75,
+        desc: "גזרת אוברסייז עם הדפס קדמי ואחורי",
+        frontPage: "https://ibb.co/YBgbdBzy",
+        backPage: "https://ibb.co/xqrbYFMY",
+        frontImg: "https://i.ibb.co/YBgbdBzy/front.jpg",
+        backImg: "https://i.ibb.co/xqrbYFMY/back.jpg",
+        selectedSize: "L"
+      },
+      {
+        id: "pants",
+        name: "מכנס SYREN",
+        price: 50,
+        desc: "מכנס סטריט נוח עם עיצוב קדמי ואחורי",
+        frontPage: "https://ibb.co/Z66fqLNN",
+        backPage: "https://ibb.co/DfyZpFhd",
+        frontImg: "https://i.ibb.co/Z66fqLNN/front.jpg",
+        backImg: "https://i.ibb.co/DfyZpFhd/back.jpg",
+        selectedSize: "L"
+      },
+      {
+        id: "suit",
+        name: "החליפה המלאה — SYREN",
+        price: 120,
+        desc: "סט מלא הכולל חולצה + מכנס תואם",
+        frontPage: "https://ibb.co/qL52gFKj",
+        backPage: "https://ibb.co/Xx9Zx8jk",
+        frontImg: "https://i.ibb.co/qL52gFKj/front.jpg",
+        backImg: "https://i.ibb.co/Xx9Zx8jk/back.jpg",
+        selectedSize: "L"
+      }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+
+    function buildWhatsAppUrl(product) {
+      const msg = `היי, אני רוצה להזמין מ-SYREN:\nפריט: ${product.name}\nמידה: ${product.selectedSize}\nמחיר: ₪${product.price}`;
+      return `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
+    }
+
+    products.forEach((product, index) => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      card.innerHTML = `
+        <div class="image-stage" id="stage-${product.id}">
+          <span class="view-indicator" id="badge-${product.id}">מבט קדמי</span>
+          <img
+            src="${product.frontImg}"
+            alt="${product.name} מקדימה"
+            class="front-img"
+            onerror="handleImgError(this, '${product.id}', 'front')"
+          />
+          <img
+            src="${product.backImg}"
+            alt="${product.name} מאחורה"
+            class="back-img"
+            onerror="handleImgError(this, '${product.id}', 'back')"
+          />
+          <div class="fallback-box" id="fallback-${product.id}">
+            <p id="fallback-text-${product.id}">צפייה בתמונת ${product.name}</p>
+            <a id="fallback-link-${product.id}" href="${product.frontPage}" target="_blank" rel="noopener">פתח תמונה מקדימה</a>
+          </div>
+          <div class="toggle-pills" onclick="event.stopPropagation()">
+            <button type="button" class="toggle-btn active" id="btn-front-${product.id}">קדימה</button>
+            <button type="button" class="toggle-btn" id="btn-back-${product.id}">אחורה</button>
+          </div>
         </div>
 
-        <!-- מכנס 1 -->
-        <div class="product-card" onclick="openProduct('shorts')">
-            <img src="https://i.ibb.co/KxfrB6TS/IMG-6307.png" alt="NAPOLI SHORTS">
-            <div class="product-info">
-                <h3>NAPOLI SHORTS</h3>
-                <div class="price">₪70</div>
+        <div class="card-body">
+          <div class="title-price-row">
+            <h2 class="product-title">${product.name}</h2>
+            <span class="product-price">₪${product.price}</span>
+          </div>
+          <p class="product-desc">${product.desc}</p>
+
+          <div class="size-row">
+            <span class="size-label">בחירת מידה:</span>
+            <div class="sizes" id="sizes-${product.id}">
+              ${["S", "M", "L", "XL"].map(size => `
+                <button type="button" class="size-btn ${size === product.selectedSize ? "selected" : ""}" data-size="${size}">${size}</button>
+              `).join("")}
             </div>
+          </div>
+
+          <a href="${buildWhatsAppUrl(product)}" target="_blank" rel="noopener" class="order-btn" id="order-${product.id}">
+            הזמנה בוואטסאפ • ₪${product.price}
+          </a>
         </div>
+      `;
 
-        <!-- מכנס 2 -->
-        <div class="product-card" onclick="openProduct('pants2')">
-            <img src="https://i.ibb.co/p6ByBBVP/DE514-E19-3-C4-D-455-D-B53-B-1-A60-B0003521.jpg" alt="NAPOLI PANTS V2">
-            <div class="product-info">
-                <h3>NAPOLI PANTS V2</h3>
-                <div class="price">₪70</div>
-            </div>
-        </div>
+      grid.appendChild(card);
 
-        <!-- חולצה 2 -->
-        <div class="product-card" onclick="openProduct('shirt2')">
-            <img src="https://i.ibb.co/VZ3t3yG/IMG-6331.jpg" alt="NAPOLI TEE V2">
-            <div class="product-info">
-                <h3>NAPOLI TEE V2</h3>
-                <div class="price">₪70</div>
-            </div>
-        </div>
-    </div>
+      // State & Swap Logic
+      let isBack = false;
+      let userPaused = false;
+      const stage = document.getElementById(`stage-${product.id}`);
+      const badge = document.getElementById(`badge-${product.id}`);
+      const btnFront = document.getElementById(`btn-front-${product.id}`);
+      const btnBack = document.getElementById(`btn-back-${product.id}`);
+      const fallbackLink = document.getElementById(`fallback-link-${product.id}`);
 
-    <!-- קולקציית חורף -->
-    <div id="winter-collection" class="shop-title">WINTER COLLECTION</div>
-
-    <div class="container">
-        <!-- חולצת חורף 1 -->
-        <div class="product-card" onclick="openProduct('winter_shirt')">
-            <img src="https://i.ibb.co/mCgTsThH/2590c3b6-5280-40ca-8c63-afc289bb2823.jpg" alt="WINTER TEE">
-            <div class="product-info">
-                <h3>WINTER TEE</h3>
-                <div class="price">₪70</div>
-            </div>
-        </div>
-
-        <!-- מכנסי חורף 1 -->
-        <div class="product-card" onclick="openProduct('winter_pants')">
-            <img src="https://i.ibb.co/ZprX5TZz/1f026208-ffae-44e4-ac99-9e95a7a2768d.jpg" alt="WINTER PANTS">
-            <div class="product-info">
-                <h3>WINTER PANTS</h3>
-                <div class="price">₪70</div>
-            </div>
-        </div>
-
-        <!-- חולצת חורף 2 -->
-        <div class="product-card" onclick="openProduct('winter_shirt2')">
-            <img src="https://i.ibb.co/0V9jWM6y/3765-E808-0300-4-AEA-9-C18-ED052-DD78-AD0.png" alt="WINTER TEE V2">
-            <div class="product-info">
-                <h3>WINTER TEE V2</h3>
-                <div class="price">₪70</div>
-            </div>
-        </div>
-
-        <!-- מכנסי חורף 2 -->
-        <div class="product-card" onclick="openProduct('winter_pants2')">
-            <img src="https://i.ibb.co/0jBfNCT5/50184-E2-F-0215-48-B3-9-BA1-C6572-DF21152.png" alt="WINTER PANTS V2">
-            <div class="product-info">
-                <h3>WINTER PANTS V2</h3>
-                <div class="price">₪70</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- אזור תמיכה ועזרה -->
-    <div class="help-section" style="max-width: 800px; margin: 50px auto 0 auto;">
-        <h3>צריכים עזרה?</h3>
-        <p>יש לכם שאלה לגבי מידות, משלוחים או הזמנה מיוחדת? אנחנו כאן לכל דבר.</p>
-        <a href="https://wa.me/972508353336?text=היי, אני צריך עזרה בנוגע להזמנה באתר נאפולי" target="_blank" class="help-btn">שליחת הודעה ב-WhatsApp</a>
-    </div>
-</div>
-
-<!-- דף מוצר -->
-<div id="detail-page">
-    <button class="close-btn" onclick="showHome()">×</button>
-    <div class="detail-content">
-        <img id="detail-img" src="" alt="">
-        <h2 id="detail-title"></h2>
-        <div id="detail-price" class="detail-price">₪70</div>
-        
-        <p id="detail-description" class="detail-description"></p>
-
-        <div id="extra-code-area" style="margin-bottom: 20px;"></div>
-
-        <a id="wa-link" href="#" class="whatsapp-btn">להזמנה ב-WhatsApp</a>
-    </div>
-</div>
-
-<footer>
-    © 2024 NAPOLI. ALL RIGHTS RESERVED.
-</footer>
-
-<script>
-    function openProduct(type) {
-        document.getElementById('home-view').style.display = 'none';
-        document.getElementById('detail-page').style.display = 'block';
-        
-        const title = document.getElementById('detail-title');
-        const img = document.getElementById('detail-img');
-        const desc = document.getElementById('detail-description');
-        const link = document.getElementById('wa-link');
-        const extraArea = document.getElementById('extra-code-area');
-        const phone = "972508353336";
-
-        if(type === 'shirt') {
-            title.innerText = "NAPOLI TEE";
-            img.src = "https://i.ibb.co/3DsF0G9/8a767e44-7d44-4a55-9626-8de6dad96984.jpg";
-            desc.innerHTML = `חולצת T-shirt קלאסית בעיצוב נקי עם לוגו Napoli בולט.<br>עשויה 100% כותנה איכותית ונושמת, בגזרה נוחה ומחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את חולצת נאפולי במחיר 70 ש"ח`;
-            extraArea.innerHTML = ``;
-            
-        } else if(type === 'shorts') {
-            title.innerText = "NAPOLI SHORTS";
-            img.src = "https://i.ibb.co/KxfrB6TS/IMG-6307.png";
-            desc.innerHTML = `מכנסי קצר קלילים ואופנתיים בגזרה יומיומית נוחה.<br>עשויים 100% כותנה רכה עם גומי גמיש במותן. איכות מעולה במחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את מכנס נאפולי במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
-
-        } else if(type === 'pants2') {
-            title.innerText = "NAPOLI PANTS V2";
-            img.src = "https://i.ibb.co/p6ByBBVP/DE514-E19-3-C4-D-455-D-B53-B-1-A60-B0003521.jpg";
-            desc.innerHTML = `מכנסי אופנה בגזרה עדכנית ומשודרגת המתאימים לכל יציאה.<br>עשויים 100% כותנה עמידה, נוחים במיוחד ומציעים מחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את מכנסי נאפולי V2 במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
-
-        } else if(type === 'shirt2') {
-            title.innerText = "NAPOLI TEE V2";
-            img.src = "https://i.ibb.co/VZ3t3yG/IMG-6331.jpg";
-            desc.innerHTML = `גרסה נוספת וייחודית לחולצת הטי-שירט של נאפולי עם הדפס מודרני.<br>עשויה 100% כותנה איכותית שנשמרת מצוין בכביסות במחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את חולצת נאפולי V2 במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
-
-        } else if(type === 'winter_shirt') {
-            title.innerText = "WINTER TEE";
-            img.src = "https://i.ibb.co/mCgTsThH/2590c3b6-5280-40ca-8c63-afc289bb2823.jpg";
-            desc.innerHTML = `חולצת חורף מחממת במראה סטריטוור נקי מקולקציית החורף.<br>עשויה 100% כותנה עבה ואיכותית ששומרת על החום במחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את חולצת החורף (WINTER TEE) במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
-
-        } else if(type === 'winter_pants') {
-            title.innerText = "WINTER PANTS";
-            img.src = "https://i.ibb.co/ZprX5TZz/1f026208-ffae-44e4-ac99-9e95a7a2768d.jpg";
-            desc.innerHTML = `מכנסי חורף מחממים ונוחים בעיצוב ספורטיבי מעודן.<br>עשויים 100% כותנה איכותית לימים הקרים במחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את מכנסי החורף (WINTER PANTS) במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
-
-        } else if(type === 'winter_shirt2') {
-            title.innerText = "WINTER TEE V2";
-            img.src = "https://i.ibb.co/0V9jWM6y/3765-E808-0300-4-AEA-9-C18-ED052-DD78-AD0.png";
-            desc.innerHTML = `חולצת חורף בסטייל מיוחד מקולקציית החורף החדשה.<br>עשויה 100% כותנה נעימה ועמידה, במראה נקי ומחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את חולצת החורף (WINTER TEE V2) במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
-
-        } else if(type === 'winter_pants2') {
-            title.innerText = "WINTER PANTS V2";
-            img.src = "https://i.ibb.co/0jBfNCT5/50184-E2-F-0215-48-B3-9-BA1-C6572-DF21152.png";
-            desc.innerHTML = `דגם שרבי ומעוצב של מכנסי חורף שמשלבים נוחות בלתי פתורה וסטייל מרשים.<br>עשויים 100% כותנה איכותית במחיר לכל כיס.<br><br><strong>תודה שקניתם נאפולי!</strong>`;
-            link.href = `https://wa.me/${phone}?text=היי, אני רוצה להזמין את מכנסי החורף (WINTER PANTS V2) במחיר 70 ש"ח`;
-            extraArea.innerHTML = "";
+      function setView(showBack) {
+        isBack = showBack;
+        if (isBack) {
+          stage.classList.add("show-back");
+          badge.textContent = "מבט אחורי";
+          btnBack.classList.add("active");
+          btnFront.classList.remove("active");
+          fallbackLink.href = product.backPage;
+          fallbackLink.textContent = "פתח תמונה מאחורה";
+        } else {
+          stage.classList.remove("show-back");
+          badge.textContent = "מבט קדמי";
+          btnFront.classList.add("active");
+          btnBack.classList.remove("active");
+          fallbackLink.href = product.frontPage;
+          fallbackLink.textContent = "פתח תמונה מקדימה";
         }
+      }
 
-        window.scrollTo(0,0);
+      // Click anywhere on image to toggle Front / Back
+      stage.addEventListener("click", () => {
+        userPaused = true;
+        setView(!isBack);
+      });
+
+      // Explicit Front / Back buttons
+      btnFront.addEventListener("click", () => {
+        userPaused = true;
+        setView(false);
+      });
+
+      btnBack.addEventListener("click", () => {
+        userPaused = true;
+        setView(true);
+      });
+
+      // Hover preview on desktop
+      stage.addEventListener("mouseenter", () => setView(true));
+      stage.addEventListener("mouseleave", () => setView(false));
+
+      // Automatic gentle alternating flip every 3.5 seconds (staggered per item)
+      setTimeout(() => {
+        setInterval(() => {
+          if (!userPaused && !stage.matches(":hover")) {
+            setView(!isBack);
+          }
+        }, 3500);
+      }, index * 900);
+
+      // Size selection
+      const sizeContainer = document.getElementById(`sizes-${product.id}`);
+      const orderBtn = document.getElementById(`order-${product.id}`);
+      sizeContainer.querySelectorAll(".size-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sizeContainer.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          product.selectedSize = btn.dataset.size;
+          orderBtn.href = buildWhatsAppUrl(product);
+        });
+      });
+    });
+
+    // Try .png if .jpg fails, then show direct ibb link fallback if hotlinking is blocked
+    function handleImgError(imgEl, productId, side) {
+      if (!imgEl.dataset.triedPng) {
+        imgEl.dataset.triedPng = "true";
+        imgEl.src = imgEl.src.replace(".jpg", ".png");
+        return;
+      }
+      if (!imgEl.dataset.triedWebp) {
+        imgEl.dataset.triedWebp = "true";
+        imgEl.src = imgEl.src.replace(".png", ".webp");
+        return;
+      }
+      const fallbackBox = document.getElementById(`fallback-${productId}`);
+      if (fallbackBox) {
+        fallbackBox.style.display = "flex";
+      }
     }
-
-    function showHome() {
-        document.getElementById('home-view').style.display = 'block';
-        document.getElementById('detail-page').style.display = 'none';
-    }
-</script>
-
+  </script>
 </body>
 </html>

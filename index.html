@@ -93,12 +93,12 @@
 
     /* Main Container */
     main {
-      max-width: 1380px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 52px 32px 96px;
     }
 
-    /* Spaced Grid */
+    /* Spaced 2-Item Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
@@ -122,7 +122,7 @@
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
     }
 
-    /* Image Stage: Zoomed Out with Wide Margin */
+    /* Image Stage: Zoomed Out & Clear */
     .image-stage {
       position: relative;
       width: 100%;
@@ -140,24 +140,11 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      padding: 46px 34px 66px;
+      padding: 44px 32px 66px;
       object-fit: contain;
-      transform: scale(0.82);
-      filter: contrast(1.08) brightness(1.04);
+      transform: scale(0.84);
+      filter: contrast(1.1) brightness(1.04);
       transition: opacity 0.45s ease;
-    }
-
-    /* Extra distance & clarity for the full suit */
-    .image-stage.suit-stage img {
-      padding: 64px 46px 76px;
-      transform: scale(0.68);
-    }
-
-    /* Extra clarity for shirt text/graphics */
-    .image-stage.shirt-stage img {
-      padding: 40px 28px 64px;
-      transform: scale(0.85);
-      filter: contrast(1.12) brightness(1.05);
     }
 
     .image-stage img.front-img {
@@ -347,325 +334,4 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.2s ease, background 0.2s ease;
-      text-decoration: none;
-    }
-
-    .order-btn:hover {
-      background: #e6e6ec;
-      transform: scale(1.01);
-    }
-
-    /* Help Section */
-    .help-banner {
-      margin-top: 72px;
-      background: linear-gradient(135deg, #14141a 0%, #0c0c10 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 36px 26px;
-      text-align: center;
-    }
-
-    .help-banner h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .help-banner p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 22px;
-    }
-
-    .help-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .help-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .help-link:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
-    }
-
-    .help-call {
-      background: #ffffff;
-      color: #08080a;
-    }
-
-    .help-wa {
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.42);
-      color: #4ade80;
-    }
-
-    .floating-help {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 50;
-      background: #141419;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      padding: 11px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dot-live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--whatsapp);
-      box-shadow: 0 0 8px var(--whatsapp);
-    }
-
-    footer {
-      text-align: center;
-      padding: 26px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <a href="tel:0508353336" class="top-contact-bar">
-      <span>צריכים עזרה? דברו איתי:</span>
-      <strong>050-8353336</strong>
-    </a>
-    <h1 class="brand-title">SYREN</h1>
-    <p class="brand-slogan">dream to reality</p>
-  </header>
-
-  <main>
-    <div class="products-grid" id="productsGrid"></div>
-
-    <section class="help-banner">
-      <h2>צריכים עזרה במידה או בהזמנה?</h2>
-      <p>זמין לכל שאלה, התייעצות או הזמנה ישירה בטלפון ובוואטסאפ: <strong dir="ltr">050-8353336</strong></p>
-      <div class="help-actions">
-        <a href="tel:0508353336" class="help-link help-call">חיוג ישיר: 050-8353336</a>
-        <a href="https://wa.me/972508353336?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%A4%D7%A8%D7%99%D7%98%D7%99%D7%9D%20%D7%A9%D7%9C%20SYREN" target="_blank" rel="noopener" class="help-link help-wa">שליחת הודעה בוואטסאפ</a>
-      </div>
-    </section>
-  </main>
-
-  <a href="tel:0508353336" class="floating-help">
-    <span class="dot-live"></span>
-    <span>עזרה: <span dir="ltr">050-8353336</span></span>
-  </a>
-
-  <footer>
-    SYREN — dream to reality | שירות ועזרה: 050-8353336
-  </footer>
-
-  <script>
-    const PHONE_WA = "972508353336";
-
-    const products = [
-      {
-        id: "shirt",
-        extraClass: "shirt-stage",
-        name: "חולצת SYREN",
-        price: 75,
-        desc: "גזרת אוברסייז עם הדפס קדמי ואחורי",
-        frontPage: "https://ibb.co/YBgbdBzy",
-        backPage: "https://ibb.co/xqrbYFMY",
-        frontImg: "https://i.ibb.co/YBgbdBzy/front.jpg",
-        backImg: "https://i.ibb.co/xqrbYFMY/back.jpg",
-        selectedSize: "L"
-      },
-      {
-        id: "pants",
-        extraClass: "",
-        name: "מכנס SYREN",
-        price: 50,
-        desc: "מכנס סטריט נוח עם עיצוב קדמי ואחורי",
-        frontPage: "https://ibb.co/Z66fqLNN",
-        backPage: "https://ibb.co/DfyZpFhd",
-        frontImg: "https://i.ibb.co/Z66fqLNN/front.jpg",
-        backImg: "https://i.ibb.co/DfyZpFhd/back.jpg",
-        selectedSize: "L"
-      },
-      {
-        id: "suit",
-        extraClass: "suit-stage",
-        name: "החליפה המלאה — SYREN",
-        price: 120,
-        desc: "סט מלא הכולל חולצה + מכנס תואם",
-        frontPage: "https://ibb.co/qL52gFKj",
-        backPage: "https://ibb.co/Xx9Zx8jk",
-        frontImg: "https://i.ibb.co/qL52gFKj/front.jpg",
-        backImg: "https://i.ibb.co/Xx9Zx8jk/back.jpg",
-        selectedSize: "L"
-      }
-    ];
-
-    const grid = document.getElementById("productsGrid");
-
-    function buildWhatsAppUrl(product) {
-      const msg = `היי, אני רוצה להזמין מ-SYREN:\nפריט: ${product.name}\nמידה: ${product.selectedSize}\nמחיר: ₪${product.price}`;
-      return `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
-    }
-
-    products.forEach((product, index) => {
-      const card = document.createElement("article");
-      card.className = "product-card";
-
-      card.innerHTML = `
-        <div class="image-stage ${product.extraClass}" id="stage-${product.id}">
-          <span class="view-indicator" id="badge-${product.id}">מבט קדמי</span>
-          <img
-            src="${product.frontImg}"
-            alt="${product.name} מקדימה"
-            class="front-img"
-            onerror="handleImgError(this, '${product.id}')"
-          />
-          <img
-            src="${product.backImg}"
-            alt="${product.name} מאחורה"
-            class="back-img"
-            onerror="handleImgError(this, '${product.id}')"
-          />
-          <div class="fallback-box" id="fallback-${product.id}">
-            <p>צפייה בתמונת ${product.name}</p>
-            <a id="fallback-link-${product.id}" href="${product.frontPage}" target="_blank" rel="noopener">פתח תמונה מקדימה</a>
-          </div>
-          <div class="toggle-pills" onclick="event.stopPropagation()">
-            <button type="button" class="toggle-btn active" id="btn-front-${product.id}">קדימה</button>
-            <button type="button" class="toggle-btn" id="btn-back-${product.id}">אחורה</button>
-          </div>
-        </div>
-
-        <div class="card-body">
-          <div class="title-price-row">
-            <h2 class="product-title">${product.name}</h2>
-            <span class="product-price">₪${product.price}</span>
-          </div>
-          <p class="product-desc">${product.desc}</p>
-
-          <div class="size-row">
-            <span class="size-label">בחירת מידה:</span>
-            <div class="sizes" id="sizes-${product.id}">
-              ${["S", "M", "L", "XL"].map(size => `
-                <button type="button" class="size-btn ${size === product.selectedSize ? "selected" : ""}" data-size="${size}">${size}</button>
-              `).join("")}
-            </div>
-          </div>
-
-          <a href="${buildWhatsAppUrl(product)}" target="_blank" rel="noopener" class="order-btn" id="order-${product.id}">
-            הזמנה בוואטסאפ • ₪${product.price}
-          </a>
-        </div>
-      `;
-
-      grid.appendChild(card);
-
-      let isBack = false;
-      let userPaused = false;
-      const stage = document.getElementById(`stage-${product.id}`);
-      const badge = document.getElementById(`badge-${product.id}`);
-      const btnFront = document.getElementById(`btn-front-${product.id}`);
-      const btnBack = document.getElementById(`btn-back-${product.id}`);
-      const fallbackLink = document.getElementById(`fallback-link-${product.id}`);
-
-      function setView(showBack) {
-        isBack = showBack;
-        if (isBack) {
-          stage.classList.add("show-back");
-          badge.textContent = "מבט אחורי";
-          btnBack.classList.add("active");
-          btnFront.classList.remove("active");
-          fallbackLink.href = product.backPage;
-          fallbackLink.textContent = "פתח תמונה מאחורה";
-        } else {
-          stage.classList.remove("show-back");
-          badge.textContent = "מבט קדמי";
-          btnFront.classList.add("active");
-          btnBack.classList.remove("active");
-          fallbackLink.href = product.frontPage;
-          fallbackLink.textContent = "פתח תמונה מקדימה";
-        }
-      }
-
-      stage.addEventListener("click", () => {
-        userPaused = true;
-        setView(!isBack);
-      });
-
-      btnFront.addEventListener("click", () => {
-        userPaused = true;
-        setView(false);
-      });
-
-      btnBack.addEventListener("click", () => {
-        userPaused = true;
-        setView(true);
-      });
-
-      stage.addEventListener("mouseenter", () => setView(true));
-      stage.addEventListener("mouseleave", () => setView(false));
-
-      setTimeout(() => {
-        setInterval(() => {
-          if (!userPaused && !stage.matches(":hover")) {
-            setView(!isBack);
-          }
-        }, 3500);
-      }, index * 900);
-
-      const sizeContainer = document.getElementById(`sizes-${product.id}`);
-      const orderBtn = document.getElementById(`order-${product.id}`);
-      sizeContainer.querySelectorAll(".size-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          sizeContainer.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          product.selectedSize = btn.dataset.size;
-          orderBtn.href = buildWhatsAppUrl(product);
-        });
-      });
-    });
-
-    function handleImgError(imgEl, productId) {
-      if (!imgEl.dataset.triedPng) {
-        imgEl.dataset.triedPng = "true";
-        imgEl.src = imgEl.src.replace(".jpg", ".png");
-        return;
-      }
-      if (!imgEl.dataset.triedWebp) {
-        imgEl.dataset.triedWebp = "true";
-        imgEl.src = imgEl.src.replace(".png", ".webp");
-        return;
-      }
-      const fallbackBox = document.getElementById(`fallback-${productId}`);
-      if (fallbackBox) {
-        fallbackBox.style.display = "flex";
-      }
-    }
-  </script>
-</body>
-</html>
+      gap

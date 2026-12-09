@@ -11,6 +11,7 @@
     :root {
       --bg: #08080a;
       --surface: #111116;
+      --stage-bg: #16161c;
       --border: rgba(255, 255, 255, 0.11);
       --text: #f6f6f8;
       --muted: #a4a4b0;
@@ -90,18 +91,18 @@
       margin-right: -0.35em;
     }
 
-    /* Main Container with Extra Breathing Room */
+    /* Main Container */
     main {
       max-width: 1320px;
       margin: 0 auto;
       padding: 48px 28px 96px;
     }
 
-    /* Wider Spacing Between Cards */
+    /* Spaced Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 44px;
+      gap: 48px;
     }
 
     .product-card {
@@ -116,19 +117,22 @@
     }
 
     .product-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       border-color: rgba(255, 255, 255, 0.28);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
     }
 
-    /* Image Flip / Swap Stage */
+    /* Image Stage: Full View (Zoomed Out & Sharp) */
     .image-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #14141a;
+      height: 440px;
+      background: var(--stage-bg);
       overflow: hidden;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .image-stage img {
@@ -136,13 +140,9 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      image-rendering: -webkit-optimize-contrast;
-      transition: opacity 0.5s ease, transform 0.6s ease;
-    }
-
-    .product-card:hover .image-stage img {
-      transform: scale(1.03);
+      padding: 24px 20px 56px;
+      object-fit: contain;
+      transition: opacity 0.45s ease;
     }
 
     .image-stage img.front-img {
@@ -169,7 +169,7 @@
       top: 14px;
       right: 14px;
       z-index: 5;
-      background: rgba(8, 8, 10, 0.82);
+      background: rgba(8, 8, 10, 0.85);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
@@ -186,7 +186,7 @@
       transform: translateX(-50%);
       z-index: 5;
       display: flex;
-      background: rgba(8, 8, 10, 0.86);
+      background: rgba(8, 8, 10, 0.88);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
@@ -248,6 +248,7 @@
       flex-direction: column;
       gap: 18px;
       flex-grow: 1;
+      border-top: 1px solid var(--border);
     }
 
     .title-price-row {

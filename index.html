@@ -140,10 +140,24 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      padding: 48px 36px 68px;
+      padding: 46px 34px 66px;
       object-fit: contain;
       transform: scale(0.82);
+      filter: contrast(1.08) brightness(1.04);
       transition: opacity 0.45s ease;
+    }
+
+    /* Extra distance & clarity for the full suit */
+    .image-stage.suit-stage img {
+      padding: 64px 46px 76px;
+      transform: scale(0.68);
+    }
+
+    /* Extra clarity for shirt text/graphics */
+    .image-stage.shirt-stage img {
+      padding: 40px 28px 64px;
+      transform: scale(0.85);
+      filter: contrast(1.12) brightness(1.05);
     }
 
     .image-stage img.front-img {
@@ -475,6 +489,7 @@
     const products = [
       {
         id: "shirt",
+        extraClass: "shirt-stage",
         name: "חולצת SYREN",
         price: 75,
         desc: "גזרת אוברסייז עם הדפס קדמי ואחורי",
@@ -486,6 +501,7 @@
       },
       {
         id: "pants",
+        extraClass: "",
         name: "מכנס SYREN",
         price: 50,
         desc: "מכנס סטריט נוח עם עיצוב קדמי ואחורי",
@@ -497,6 +513,7 @@
       },
       {
         id: "suit",
+        extraClass: "suit-stage",
         name: "החליפה המלאה — SYREN",
         price: 120,
         desc: "סט מלא הכולל חולצה + מכנס תואם",
@@ -520,7 +537,7 @@
       card.className = "product-card";
 
       card.innerHTML = `
-        <div class="image-stage" id="stage-${product.id}">
+        <div class="image-stage ${product.extraClass}" id="stage-${product.id}">
           <span class="view-indicator" id="badge-${product.id}">מבט קדמי</span>
           <img
             src="${product.frontImg}"

@@ -6,16 +6,14 @@
   <title>SYREN | dream to reality</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Heebo:wght@300;400;600;800&family=Montserrat:wght@200;400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=Montserrat:wght@200;400;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #08080a;
-      --surface: #111115;
-      --surface-hover: #18181f;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f5f5f7;
-      --muted: #9a9aa3;
-      --accent: #ffffff;
+      --surface: #111116;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f6f6f8;
+      --muted: #a4a4b0;
       --whatsapp: #25D366;
     }
 
@@ -29,36 +27,36 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Heebo', sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Header / Brand Entry */
     header {
       text-align: center;
-      padding: 36px 20px 24px;
+      padding: 42px 24px 32px;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.06) 0%, transparent 70%);
-      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08) 0%, transparent 72%);
     }
 
     .top-contact-bar {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       text-decoration: none;
       transition: all 0.25s ease;
     }
 
     .top-contact-bar:hover {
-      border-color: rgba(255,255,255,0.25);
+      border-color: rgba(255,255,255,0.3);
       color: var(--text);
     }
 
@@ -71,11 +69,11 @@
     .brand-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-size: clamp(3.1rem, 7.2vw, 5.4rem);
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      margin-right: -0.28em; /* Optical center for letter-spacing */
-      background: linear-gradient(180deg, #ffffff 0%, #a6a6b0 100%);
+      margin-right: -0.28em;
+      background: linear-gradient(180deg, #ffffff 0%, #b4b4be 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.05;
@@ -84,50 +82,51 @@
     .brand-slogan {
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
-      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      font-size: clamp(0.98rem, 2vw, 1.3rem);
       letter-spacing: 0.35em;
       text-transform: lowercase;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 10px;
       margin-right: -0.35em;
     }
 
-    /* Main Container */
+    /* Main Container with Extra Breathing Room */
     main {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 32px 20px 80px;
+      padding: 48px 28px 96px;
     }
 
-    /* Products Grid - Immediately Visible */
+    /* Wider Spacing Between Cards */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 44px;
     }
 
     .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .product-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
     }
 
     /* Image Flip / Swap Stage */
     .image-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #141418;
+      aspect-ratio: 4 / 5;
+      background: #14141a;
       overflow: hidden;
       cursor: pointer;
     }
@@ -138,7 +137,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      image-rendering: -webkit-optimize-contrast;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+
+    .product-card:hover .image-stage img {
+      transform: scale(1.03);
     }
 
     .image-stage img.front-img {
@@ -160,21 +164,19 @@
       z-index: 2;
     }
 
-    /* View Badge & Toggle Controls */
     .view-indicator {
       position: absolute;
       top: 14px;
       right: 14px;
       z-index: 5;
-      background: rgba(8, 8, 10, 0.78);
+      background: rgba(8, 8, 10, 0.82);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
-      letter-spacing: 0.04em;
     }
 
     .toggle-pills {
@@ -184,11 +186,11 @@
       transform: translateX(-50%);
       z-index: 5;
       display: flex;
-      background: rgba(8, 8, 10, 0.82);
+      background: rgba(8, 8, 10, 0.86);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
-      padding: 3px;
+      padding: 4px;
       gap: 4px;
     }
 
@@ -197,9 +199,9 @@
       border: none;
       color: var(--muted);
       font-family: 'Heebo', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -210,7 +212,6 @@
       color: #08080a;
     }
 
-    /* Fallback if external host blocks hotlinking */
     .fallback-box {
       position: absolute;
       inset: 0;
@@ -220,32 +221,32 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      background: linear-gradient(145deg, #16161c, #0d0d10);
+      background: linear-gradient(155deg, #17171e, #0c0c10);
       z-index: 4;
     }
 
     .fallback-box p {
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
     }
 
     .fallback-box a {
       color: #08080a;
-      background: #fff;
-      padding: 8px 16px;
-      border-radius: 8px;
+      background: #ffffff;
+      padding: 9px 18px;
+      border-radius: 10px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-weight: 800;
+      font-size: 0.88rem;
     }
 
     /* Card Info & Actions */
     .card-body {
-      padding: 20px 22px 24px;
+      padding: 24px 24px 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       flex-grow: 1;
     }
 
@@ -253,61 +254,60 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 12px;
     }
 
     .product-title {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
     }
 
     .product-price {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: #ffffff;
     }
 
     .product-desc {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-top: -8px;
+      margin-top: -6px;
     }
 
-    /* Size Selector */
     .size-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .size-label {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .sizes {
       display: flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .size-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text);
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .size-btn:hover {
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.4);
     }
 
     .size-btn.selected {
@@ -316,17 +316,16 @@
       border-color: #ffffff;
     }
 
-    /* Order Button */
     .order-btn {
       margin-top: auto;
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 18px;
       border-radius: 12px;
       border: none;
       background: #ffffff;
       color: #08080a;
       font-family: 'Heebo', sans-serif;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -338,37 +337,37 @@
     }
 
     .order-btn:hover {
-      background: #e4e4e9;
+      background: #e6e6ec;
       transform: scale(1.01);
     }
 
     /* Help Section */
     .help-banner {
-      margin-top: 56px;
-      background: linear-gradient(135deg, #131318 0%, #0d0d11 100%);
+      margin-top: 72px;
+      background: linear-gradient(135deg, #14141a 0%, #0c0c10 100%);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 24px;
+      border-radius: 22px;
+      padding: 36px 26px;
       text-align: center;
     }
 
     .help-banner h2 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .help-banner p {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
     }
 
     .help-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .help-link {
@@ -385,7 +384,7 @@
 
     .help-link:hover {
       transform: translateY(-2px);
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     .help-call {
@@ -395,18 +394,17 @@
 
     .help-wa {
       background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.4);
+      border: 1px solid rgba(37, 211, 102, 0.42);
       color: #4ade80;
     }
 
-    /* Floating Help Button */
     .floating-help {
       position: fixed;
       bottom: 20px;
       left: 20px;
       z-index: 50;
-      background: #141418;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #141419;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       padding: 11px 18px;
       border-radius: 999px;
@@ -417,12 +415,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .floating-help:hover {
-      transform: translateY(-2px);
-      border-color: #ffffff;
     }
 
     .dot-live {
@@ -435,16 +427,15 @@
 
     footer {
       text-align: center;
-      padding: 24px;
+      padding: 26px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
 
-  <!-- Header: SYREN & dream to reality -->
   <header>
     <a href="tel:0508353336" class="top-contact-bar">
       <span>צריכים עזרה? דברו איתי:</span>
@@ -454,11 +445,9 @@
     <p class="brand-slogan">dream to reality</p>
   </header>
 
-  <!-- Main Storefront (All Items Visible Immediately) -->
   <main>
     <div class="products-grid" id="productsGrid"></div>
 
-    <!-- Help Box -->
     <section class="help-banner">
       <h2>צריכים עזרה במידה או בהזמנה?</h2>
       <p>זמין לכל שאלה, התייעצות או הזמנה ישירה בטלפון ובוואטסאפ: <strong dir="ltr">050-8353336</strong></p>
@@ -469,7 +458,6 @@
     </section>
   </main>
 
-  <!-- Floating Quick Help -->
   <a href="tel:0508353336" class="floating-help">
     <span class="dot-live"></span>
     <span>עזרה: <span dir="ltr">050-8353336</span></span>
@@ -480,7 +468,6 @@
   </footer>
 
   <script>
-    const PHONE_DISPLAY = "050-8353336";
     const PHONE_WA = "972508353336";
 
     const products = [
@@ -537,16 +524,16 @@
             src="${product.frontImg}"
             alt="${product.name} מקדימה"
             class="front-img"
-            onerror="handleImgError(this, '${product.id}', 'front')"
+            onerror="handleImgError(this, '${product.id}')"
           />
           <img
             src="${product.backImg}"
             alt="${product.name} מאחורה"
             class="back-img"
-            onerror="handleImgError(this, '${product.id}', 'back')"
+            onerror="handleImgError(this, '${product.id}')"
           />
           <div class="fallback-box" id="fallback-${product.id}">
-            <p id="fallback-text-${product.id}">צפייה בתמונת ${product.name}</p>
+            <p>צפייה בתמונת ${product.name}</p>
             <a id="fallback-link-${product.id}" href="${product.frontPage}" target="_blank" rel="noopener">פתח תמונה מקדימה</a>
           </div>
           <div class="toggle-pills" onclick="event.stopPropagation()">
@@ -579,7 +566,6 @@
 
       grid.appendChild(card);
 
-      // State & Swap Logic
       let isBack = false;
       let userPaused = false;
       const stage = document.getElementById(`stage-${product.id}`);
@@ -607,13 +593,11 @@
         }
       }
 
-      // Click anywhere on image to toggle Front / Back
       stage.addEventListener("click", () => {
         userPaused = true;
         setView(!isBack);
       });
 
-      // Explicit Front / Back buttons
       btnFront.addEventListener("click", () => {
         userPaused = true;
         setView(false);
@@ -624,11 +608,9 @@
         setView(true);
       });
 
-      // Hover preview on desktop
       stage.addEventListener("mouseenter", () => setView(true));
       stage.addEventListener("mouseleave", () => setView(false));
 
-      // Automatic gentle alternating flip every 3.5 seconds (staggered per item)
       setTimeout(() => {
         setInterval(() => {
           if (!userPaused && !stage.matches(":hover")) {
@@ -637,7 +619,6 @@
         }, 3500);
       }, index * 900);
 
-      // Size selection
       const sizeContainer = document.getElementById(`sizes-${product.id}`);
       const orderBtn = document.getElementById(`order-${product.id}`);
       sizeContainer.querySelectorAll(".size-btn").forEach(btn => {
@@ -650,8 +631,7 @@
       });
     });
 
-    // Try .png if .jpg fails, then show direct ibb link fallback if hotlinking is blocked
-    function handleImgError(imgEl, productId, side) {
+    function handleImgError(imgEl, productId) {
       if (!imgEl.dataset.triedPng) {
         imgEl.dataset.triedPng = "true";
         imgEl.src = imgEl.src.replace(".jpg", ".png");
